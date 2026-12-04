@@ -1,0 +1,561 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Shreeji Realtors API v1",
+        "description": "Production REST API for Shreeji Realtors (Ahmedabad, Gujarat) — Properties, Projects, Customer Portal, Inquiries, Site Visits, and Media Storage.",
+        "contact": {
+            "email": "advisory@shreejirealtors.com"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/api/v1",
+            "description": "API v1 Base Path"
+        }
+    ],
+    "paths": {
+        "/auth/register": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Register a new customer account",
+                "operationId": "8f20688904ee49d0d8739eeb08faf0b1",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Rohan Patel"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email"
+                                    },
+                                    "phone": {
+                                        "type": "string",
+                                        "example": "+91 98250 11223"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password"
+                                    },
+                                    "password_confirmation": {
+                                        "type": "string",
+                                        "format": "password"
+                                    }
+                                },
+                                "required": [
+                                    "name",
+                                    "email",
+                                    "password",
+                                    "password_confirmation"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Registered successfully"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/auth/login": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Login as customer or staff",
+                "operationId": "985cd5203e2d0a820e113f2f4fdb2847",
+                "responses": {
+                    "200": {
+                        "description": "Authenticated"
+                    },
+                    "401": {
+                        "description": "Invalid credentials"
+                    }
+                }
+            }
+        },
+        "/auth/admin/login": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Admin & Executive portal authentication",
+                "operationId": "b065f1b31337d847a56ebbd6e37c8779",
+                "responses": {
+                    "200": {
+                        "description": "Admin authenticated"
+                    },
+                    "403": {
+                        "description": "Not authorized for admin access"
+                    }
+                }
+            }
+        },
+        "/locations": {
+            "get": {
+                "tags": [
+                    "Reference & Content"
+                ],
+                "summary": "List Ahmedabad localities",
+                "operationId": "0e107b5f52942a9f0605ff5270be780a",
+                "responses": {
+                    "200": {
+                        "description": "Locations list"
+                    }
+                }
+            }
+        },
+        "/property-types": {
+            "get": {
+                "tags": [
+                    "Reference & Content"
+                ],
+                "summary": "List property types",
+                "operationId": "89dc95e1c108e9ac8a58b7dc63877201",
+                "responses": {
+                    "200": {
+                        "description": "Property types"
+                    }
+                }
+            }
+        },
+        "/builders": {
+            "get": {
+                "tags": [
+                    "Reference & Content"
+                ],
+                "summary": "List verified builders",
+                "operationId": "f3b8ce93ca19e0a4ac30910ae56151f1",
+                "responses": {
+                    "200": {
+                        "description": "Builders list"
+                    }
+                }
+            }
+        },
+        "/blog": {
+            "get": {
+                "tags": [
+                    "Reference & Content"
+                ],
+                "summary": "List published blog posts",
+                "operationId": "3aead0c7dcba39e4ea76effde37553f1",
+                "responses": {
+                    "200": {
+                        "description": "Blog posts"
+                    }
+                }
+            }
+        },
+        "/blog/{slug}": {
+            "get": {
+                "tags": [
+                    "Reference & Content"
+                ],
+                "summary": "Get blog post by slug",
+                "operationId": "8a316fc9e7594e2beaaf798a0a096c59",
+                "responses": {
+                    "200": {
+                        "description": "Blog post"
+                    }
+                }
+            }
+        },
+        "/testimonials": {
+            "get": {
+                "tags": [
+                    "Reference & Content"
+                ],
+                "summary": "List verified testimonials",
+                "operationId": "6d560c22181b5205cefa39784fd542d9",
+                "responses": {
+                    "200": {
+                        "description": "Testimonials"
+                    }
+                }
+            }
+        },
+        "/settings": {
+            "get": {
+                "tags": [
+                    "Reference & Content"
+                ],
+                "summary": "Get public website settings",
+                "operationId": "fa5fe7a26fa03d8ae4fa6b34861297f8",
+                "responses": {
+                    "200": {
+                        "description": "Settings"
+                    }
+                }
+            }
+        },
+        "/customer/profile": {
+            "get": {
+                "tags": [
+                    "Customer Portal"
+                ],
+                "summary": "Get authenticated customer profile",
+                "operationId": "b3be5933e34f0a76e25fdcb6d154f98c",
+                "responses": {
+                    "200": {
+                        "description": "Customer profile"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/inquiries": {
+            "post": {
+                "tags": [
+                    "Inquiries"
+                ],
+                "summary": "Submit a property, project, or general advisory inquiry",
+                "operationId": "4a67ae305dd2d2cbd4bba8ecdf68bf45",
+                "responses": {
+                    "201": {
+                        "description": "Inquiry created"
+                    },
+                    "422": {
+                        "description": "Validation or duplicate submission error"
+                    }
+                }
+            }
+        },
+        "/admin/media/upload": {
+            "post": {
+                "tags": [
+                    "Media"
+                ],
+                "summary": "Upload property/project media (images, videos, PDFs, floor plans, GLB/GLTF, panoramas) to S3-compatible or local storage",
+                "operationId": "ebedc76574a4eab845737cf3055d8f83",
+                "responses": {
+                    "201": {
+                        "description": "Media uploaded"
+                    },
+                    "422": {
+                        "description": "Invalid file type or size"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/projects": {
+            "get": {
+                "tags": [
+                    "Projects"
+                ],
+                "summary": "List all projects with builder and location info",
+                "operationId": "d8bc32b45579a2263ca77907248c9002",
+                "responses": {
+                    "200": {
+                        "description": "Paginated project list"
+                    }
+                }
+            }
+        },
+        "/projects/{slug}": {
+            "get": {
+                "tags": [
+                    "Projects"
+                ],
+                "summary": "Get full project details including buildings, floors, units, floor plans, and 3D assets",
+                "operationId": "65514babced57ba1cfc4d41d65fb2d8d",
+                "responses": {
+                    "200": {
+                        "description": "Project details"
+                    }
+                }
+            }
+        },
+        "/properties": {
+            "get": {
+                "tags": [
+                    "Properties"
+                ],
+                "summary": "List published properties with filtering, sorting, and pagination",
+                "operationId": "962cbc7eb465a10fb3e818924a054b1b",
+                "parameters": [
+                    {
+                        "name": "purpose",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "sale",
+                                "rent",
+                                "commercial"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "locality",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "bhk",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "min_price",
+                        "in": "query",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "max_price",
+                        "in": "query",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "min_area",
+                        "in": "query",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "latest",
+                                "price_asc",
+                                "price_desc",
+                                "area_desc",
+                                "featured"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Paginated property list"
+                    }
+                }
+            }
+        },
+        "/properties/featured": {
+            "get": {
+                "tags": [
+                    "Properties"
+                ],
+                "summary": "Get featured properties",
+                "operationId": "fc852ad9556f38d95046bd8950c4e3ea",
+                "responses": {
+                    "200": {
+                        "description": "Featured properties"
+                    }
+                }
+            }
+        },
+        "/properties/search": {
+            "get": {
+                "tags": [
+                    "Properties"
+                ],
+                "summary": "Search properties by keyword and filters",
+                "operationId": "3f1da9124e04fd192201a26171b8de37",
+                "responses": {
+                    "200": {
+                        "description": "Search results"
+                    }
+                }
+            }
+        },
+        "/properties/{slug}": {
+            "get": {
+                "tags": [
+                    "Properties"
+                ],
+                "summary": "Get single property details by slug",
+                "operationId": "3395e44803ffebfc504bf61dd18b7e66",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Property details"
+                    },
+                    "404": {
+                        "description": "Property not found"
+                    }
+                }
+            }
+        },
+        "/admin/properties": {
+            "post": {
+                "tags": [
+                    "Admin Properties"
+                ],
+                "summary": "Create a new property (Admin)",
+                "operationId": "e943fff711e1a96662a08b9089f3c3d7",
+                "responses": {
+                    "201": {
+                        "description": "Property created"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/admin/properties/{id}": {
+            "put": {
+                "tags": [
+                    "Admin Properties"
+                ],
+                "summary": "Update an existing property (Admin)",
+                "operationId": "df7ec93d83e94072bd98f861805ac9a6",
+                "responses": {
+                    "200": {
+                        "description": "Property updated"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Admin Properties"
+                ],
+                "summary": "Soft-delete a property (Admin)",
+                "operationId": "06a7780e612cbe0f0525a2610c8d43d1",
+                "responses": {
+                    "200": {
+                        "description": "Property deleted"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/site-visits": {
+            "post": {
+                "tags": [
+                    "Site Visits"
+                ],
+                "summary": "Book a property or project site visit with conflict detection",
+                "operationId": "8fed3554d5cc678d9a2155896e41c808",
+                "responses": {
+                    "201": {
+                        "description": "Site visit booked"
+                    },
+                    "422": {
+                        "description": "Scheduling conflict or validation error"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "sanctum": {
+                "type": "http",
+                "description": "Enter your Laravel Sanctum Bearer token",
+                "scheme": "bearer",
+                "bearerFormat": "Token"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Authentication",
+            "description": "Authentication"
+        },
+        {
+            "name": "Reference & Content",
+            "description": "Reference & Content"
+        },
+        {
+            "name": "Customer Portal",
+            "description": "Customer Portal"
+        },
+        {
+            "name": "Inquiries",
+            "description": "Inquiries"
+        },
+        {
+            "name": "Media",
+            "description": "Media"
+        },
+        {
+            "name": "Projects",
+            "description": "Projects"
+        },
+        {
+            "name": "Properties",
+            "description": "Properties"
+        },
+        {
+            "name": "Admin Properties",
+            "description": "Admin Properties"
+        },
+        {
+            "name": "Site Visits",
+            "description": "Site Visits"
+        }
+    ]
+}

@@ -1,0 +1,44 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        Schema::create('favorites', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('property_id')->constrained('properties')->cascadeOnDelete();
+            $table->timestamps();
+
+            $table->unique(['user_id', 'property_id']);
+        });
+
+        Schema::create('recently_viewed_properties', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('property_id')->constrained('properties')->cascadeOnDelete();
+            $table->timestamp('viewed_at')->useCurrent()->index();
+
+            $table->unique(['user_id', 'property_id']);
+        });
+
+        Schema::create('property_comparisons', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('property_id')->constrained('properties')->cascadeOnDelete();
+            $table->timestamps();
+
+            $table->unique(['user_id', 'property_id']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('property_comparisons');
+        Schema::dropIfExists('recently_viewed_properties');
+        Schema::dropIfExists('favorites');
+    }
+};
