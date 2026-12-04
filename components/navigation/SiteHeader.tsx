@@ -34,20 +34,36 @@ export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobilePropsOpen, setMobilePropsOpen] = useState(false);
+  const [hiddenOnScroll, setHiddenOnScroll] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
 
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
     setMobileOpen(false);
     setDropdownOpen(false);
+    setHiddenOnScroll(false);
   }
 
   const dropdownRef = useRef<HTMLLIElement | null>(null);
   const mobileCloseRef = useRef<HTMLButtonElement | null>(null);
   const mobileTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      setScrolled(currentY > 24);
+
+      if (currentY <= 80) {
+        setHiddenOnScroll(false);
+      } else if (currentY > lastScrollY.current + 6) {
+        setHiddenOnScroll(true);
+      } else if (currentY < lastScrollY.current - 6) {
+        setHiddenOnScroll(false);
+      }
+
+      lastScrollY.current = currentY;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -95,6 +111,9 @@ export function SiteHeader() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        hiddenOnScroll && !mobileOpen && !dropdownOpen
+          ? "-translate-y-full"
+          : "translate-y-0",
         scrolled
           ? "border-b border-black/12 bg-white/97 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.18)] backdrop-blur-md"
           : "border-b border-black/8 bg-white/95 backdrop-blur-md"
