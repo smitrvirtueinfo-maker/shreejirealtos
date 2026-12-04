@@ -210,7 +210,7 @@ export const MOCK_PROPERTIES: Property[] = [
       "An illustrative commercial listing demonstrating how corporate office floors, retail showrooms, and institutional assets are presented on the Shreeji Realtors platform.",
     specifications: [
       { label: "Asset Class", value: "Grade-A Corporate Office (Demo)" },
-      { label: "Floor Plate", value: "5,400 sq.ft. Contiguous (Placeholder)" },
+      { label: "Floor Area", value: "5,400 sq.ft. Contiguous (Placeholder)" },
       { label: "Ceiling Height", value: "12.5 ft Clear Slab-to-Slab" },
       { label: "Power Backup", value: "100% DG Redundancy" },
       { label: "Certifications", value: "Pending Live Building Specs" },
@@ -226,7 +226,7 @@ export const MOCK_PROPERTIES: Property[] = [
     floorPlans: [
       {
         id: "fp-03-a",
-        label: "Typical Contiguous Office Plate",
+        label: "Typical Contiguous Office Floor",
         areaSqFt: 5400,
         configuration: "Open Workstation Grid, 4 Cabins, 2 Conference Rooms",
         notes: "Illustrative Phase 1 floor-plan placeholder.",
@@ -455,14 +455,14 @@ export const MOCK_PROJECTS: Project[] = [
     type: "Commercial",
     locality: "Prahlad Nagar, SG Highway",
     status: "Phase 1 Showcase Placeholder",
-    configurations: "Grade-A Office Plates & Flagship Retail",
+    configurations: "Grade-A Office Spaces & Flagship Retail",
     areaRange: "2,800 – 18,000 sq.ft. (Demo)",
     heroImage: "/images/commercial-tower.jpg",
     gallery: [
       "/images/commercial-tower.jpg",
       "/images/hero-architecture.jpg",
     ],
-    tagline: "Brushed bronze fins and column-free corporate plates on SG Highway.",
+    tagline: "Brushed bronze fins and column-free corporate offices on SG Highway.",
     description:
       "A Phase 1 commercial project placeholder demonstrating institutional-grade office and retail presentation for Ahmedabad's corporate corridor.",
     amenities: [
@@ -475,7 +475,7 @@ export const MOCK_PROJECTS: Project[] = [
     floorPlans: [
       {
         id: "proj-fp-3",
-        label: "Full Corporate Floor Plate",
+        label: "Full Corporate Floor Plan",
         areaSqFt: 18000,
         configuration: "Column-Free Core, 4 Corner Executive Zones",
         notes: "Phase 1 illustrative floor plan.",
@@ -713,7 +713,7 @@ export const MOCK_BLOG_POSTS: BlogPost[] = [
   {
     id: "blog-2",
     slug: "grade-a-commercial-outlook-sg-highway",
-    title: "Evaluating Grade-A Commercial Plates Along SG Highway & GIFT",
+    title: "Evaluating Grade-A Commercial Spaces Along SG Highway & GIFT",
     category: "Commercial Intelligence",
     publishedAt: "Phase 1 Editorial Sample",
     readTime: "4 min read",

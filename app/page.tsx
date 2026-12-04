@@ -48,7 +48,7 @@ const CATEGORIES = [
   },
   {
     title: "Grade-A Commercial",
-    desc: "Corporate floor plates and flagship retail along SG Highway & GIFT corridor.",
+    desc: "Grade-A corporate offices and flagship retail along SG Highway & GIFT corridor.",
     href: "/properties/commercial",
     icon: Building2,
   },
@@ -133,7 +133,7 @@ export default function HomePage() {
                 tone="dark"
                 eyebrow="For Property Owners & Sellers"
                 title="Position Your Asset Before Qualified Capital."
-                description="High-value villas, penthouses, and commercial floor plates deserve curated architectural storytelling—not crowded classified listings."
+                description="High-value villas, penthouses, and commercial properties deserve curated architectural storytelling—not crowded classified listings."
               />
               <p className="mt-5 text-sm leading-relaxed text-slate-light sm:text-base">
                 As your dedicated disposition advisor in Ahmedabad, Shreeji
@@ -237,7 +237,7 @@ export default function HomePage() {
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <SectionHeader
               eyebrow="Curated Showcase"
-              title="Featured Residences & Commercial Plates"
+              title="Featured Residences & Commercial Spaces"
               description="Illustrative portfolio demonstrating how Shreeji Realtors positions residential and commercial mandates."
             />
             <Link
@@ -290,7 +290,7 @@ export default function HomePage() {
               For sellers, high-caliber visual direction and interactive 3D
               exploration pre-qualify outstation NRI and executive buyers before
               the first physical tour. For buyers, it brings complete spatial
-              clarity to every floor plate, orientation, and courtyard.
+              clarity to every floor plan, orientation, and courtyard.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
@@ -320,7 +320,7 @@ export default function HomePage() {
               tone="dark"
               eyebrow="Landmark Developments"
               title="Featured Ahmedabad Projects"
-              description="Select 3D View on any project to inspect gardens, interiors, floor plates, and amenities in 360°."
+              description="Select 3D View on any project to inspect gardens, interiors, floor plans, and amenities in 360°."
             />
             <Link
               href="/projects"
@@ -331,7 +331,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <StaggerContainer className="mt-12 grid gap-8 lg:grid-cols-3">
+          <StaggerContainer className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {MOCK_PROJECTS.map((project) => (
               <ProjectCard key={project.id} project={project} tone="dark" />
             ))}

@@ -316,7 +316,7 @@ export function HeroSection() {
                     </p>
                     <p className="mt-3 max-w-md text-sm leading-relaxed text-white/90 drop-shadow-sm sm:text-base">
                       Connecting Ahmedabad&rsquo;s premier residences and commercial
-                      plates with vetted HNI &amp; institutional capital.
+                      spaces with vetted HNI &amp; institutional capital.
                     </p>
                   </motion.div>
                 </>

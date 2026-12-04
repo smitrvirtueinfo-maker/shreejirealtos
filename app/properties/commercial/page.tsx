@@ -16,7 +16,7 @@ export default function CommercialPropertiesPage() {
       <PageHero
         eyebrow="Commercial Portfolio"
         title="Commercial & Corporate Spaces"
-        description="Contiguous Grade-A office plates and high-visibility retail showrooms across Ahmedabad's institutional business corridors."
+        description="Contiguous Grade-A office spaces and high-visibility retail showrooms across Ahmedabad's institutional business corridors."
         breadcrumbs={[
           { label: "Properties", href: "/properties" },
           { label: "Commercial" },

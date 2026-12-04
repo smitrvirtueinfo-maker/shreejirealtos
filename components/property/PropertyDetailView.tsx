@@ -275,7 +275,7 @@ export function PropertyDetailView({
               )}
               <p className="mt-3 text-sm leading-7 text-slate">
                 {property.description ||
-                  `${property.title} is a curated ${property.category.toLowerCase()} offering situated in ${property.locality}, ${property.city}. Contact our advisory desk for complete floor plates, specification sheets, and private inspection availability.`}
+                  `${property.title} is a curated ${property.category.toLowerCase()} offering situated in ${property.locality}, ${property.city}. Contact our advisory desk for complete floor plans, specification sheets, and private inspection availability.`}
               </p>
             </section>
 

@@ -30,8 +30,8 @@ export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden border-t-2 border-brand-orange bg-brand-black text-white">
       <div className="mx-auto max-w-[1360px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="sm:col-span-2 lg:col-span-4">
             <Link href="/" aria-label="Shreeji Realtors Home" className="inline-block">
               <BrandLogo variant="horizontal" tone="light" />
             </Link>
@@ -93,7 +93,7 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="sm:col-span-2 lg:col-span-2">
             <div className="rounded-2xl border border-brand-orange/45 bg-brand-black-soft p-5">
               <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-orange">
                 Seller Desk
