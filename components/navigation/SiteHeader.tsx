@@ -54,7 +54,16 @@ export function SiteHeader() {
       const currentY = window.scrollY;
       setScrolled(currentY > 24);
 
-      if (currentY <= 80) {
+      if (pathname === "/") {
+        const heroEl = document.querySelector<HTMLElement>(
+          '[aria-label="Architectural transformation showcase"]'
+        );
+        if (heroEl && heroEl.getBoundingClientRect().bottom > 80) {
+          setHiddenOnScroll(false);
+          lastScrollY.current = currentY;
+          return;
+        }
+      } else if (currentY <= 100) {
         setHiddenOnScroll(false);
         lastScrollY.current = currentY;
         return;
@@ -72,7 +81,7 @@ export function SiteHeader() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -115,16 +124,20 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out will-change-transform",
+        "fixed inset-x-0 top-3 z-50 px-3 transition-all duration-300 ease-out will-change-transform sm:top-4 sm:px-6 lg:px-8",
         hiddenOnScroll && !mobileOpen && !dropdownOpen
-          ? "-translate-y-full pointer-events-none"
-          : "translate-y-0",
-        scrolled
-          ? "border-b border-black/12 bg-white/97 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.18)] backdrop-blur-md"
-          : "border-b border-black/8 bg-white/95 backdrop-blur-md"
+          ? "-translate-y-[calc(100%+1.5rem)] opacity-0 pointer-events-none"
+          : "translate-y-0 opacity-100"
       )}
     >
-      <div className="mx-auto flex h-[74px] w-full max-w-[1360px] items-center justify-between px-4 sm:px-8 lg:px-12">
+      <div
+        className={cn(
+          "mx-auto flex h-[66px] w-full max-w-[1360px] items-center justify-between rounded-full border px-4 backdrop-blur-md transition-shadow duration-300 sm:h-[70px] sm:px-7",
+          scrolled
+            ? "border-black/12 bg-white/97 shadow-[0_16px_42px_-14px_rgba(0,0,0,0.24)]"
+            : "border-black/10 bg-white/95 shadow-[0_12px_32px_-14px_rgba(0,0,0,0.18)]"
+        )}
+      >
         <Link
           href="/"
           className="flex shrink-0 items-center py-1"
