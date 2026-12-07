@@ -56,13 +56,18 @@ export function SiteHeader() {
 
       if (currentY <= 80) {
         setHiddenOnScroll(false);
-      } else if (currentY > lastScrollY.current + 6) {
-        setHiddenOnScroll(true);
-      } else if (currentY < lastScrollY.current - 6) {
-        setHiddenOnScroll(false);
+        lastScrollY.current = currentY;
+        return;
       }
 
-      lastScrollY.current = currentY;
+      const diff = currentY - lastScrollY.current;
+      if (diff > 8) {
+        setHiddenOnScroll(true);
+        lastScrollY.current = currentY;
+      } else if (diff < -8) {
+        setHiddenOnScroll(false);
+        lastScrollY.current = currentY;
+      }
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -110,9 +115,9 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        "fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out will-change-transform",
         hiddenOnScroll && !mobileOpen && !dropdownOpen
-          ? "-translate-y-full"
+          ? "-translate-y-full pointer-events-none"
           : "translate-y-0",
         scrolled
           ? "border-b border-black/12 bg-white/97 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.18)] backdrop-blur-md"
