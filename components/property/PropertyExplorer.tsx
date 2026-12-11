@@ -7,13 +7,22 @@ import type { ListingPurpose, Property } from "@/types/real-estate";
 import { PropertyCard } from "@/components/property/PropertyCard";
 import { useFavorites } from "@/components/shared/FavoritesContext";
 import { PlaceholderNotice } from "@/components/shared/PlaceholderNotice";
+import { PremiumButton } from "@/components/shared/PremiumButton";
 import { fetchPropertiesPaginated } from "@/services/api";
+import { cn } from "@/lib/utils";
 
 interface PropertyExplorerProps {
   initialProperties: Property[];
   lockedPurpose?: ListingPurpose;
   purposeScope?: ListingPurpose[];
 }
+
+const QUICK_PURPOSES = [
+  { id: "all", label: "All" },
+  { id: "sale", label: "Buy" },
+  { id: "rent", label: "Rent" },
+  { id: "commercial", label: "Commercial" },
+] as const;
 
 export function PropertyExplorer({
   initialProperties,
@@ -159,7 +168,13 @@ export function PropertyExplorer({
   ]);
 
   const selectClass =
-    "h-11 w-full rounded-xl border border-black/15 bg-canvas/60 px-3 text-sm text-brand-black focus:border-brand-orange focus:bg-white focus:outline-none";
+    "input-premium h-11 w-full rounded-[2px] border border-black/16 bg-canvas/55 px-3 text-sm text-brand-black focus:bg-white focus:outline-none";
+
+  const scopedQuickPurposes = purposeScope?.length
+    ? QUICK_PURPOSES.filter(
+        (t) => t.id === "all" || purposeScope.includes(t.id as ListingPurpose)
+      )
+    : QUICK_PURPOSES;
 
   return (
     <div className="space-y-8">
@@ -172,15 +187,48 @@ export function PropertyExplorer({
         }
       />
 
-      {/* Search & Filter Panel */}
-      <search className="editorial-card rounded-2xl p-5 sm:p-7">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-black/10 pb-4">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand-black">
-            <SlidersHorizontal className="h-4 w-4 text-brand-orange" aria-hidden="true" />
-            <span>Refine Portfolio</span>
+      {/* Architectural Filter Panel */}
+      <search className="editorial-card rounded-[4px] p-5 sm:p-8">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-black/12 pb-5">
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-black">
+              <SlidersHorizontal className="h-4 w-4 text-brand-orange-ink" aria-hidden="true" />
+              <span>Refine Portfolio</span>
+            </div>
+
+            {!lockedPurpose && (
+              <div
+                role="group"
+                aria-label="Quick transaction filter"
+                className="flex flex-wrap gap-1.5"
+              >
+                {scopedQuickPurposes.map((tab) => {
+                  const active = purpose === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => {
+                        setPurpose(tab.id);
+                        triggerFilterFeedback();
+                      }}
+                      className={cn(
+                        "chip-interactive min-h-8 rounded-full border px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em]",
+                        active
+                          ? "border-brand-black bg-brand-black text-white"
+                          : "border-black/14 bg-canvas text-slate hover:text-brand-black"
+                      )}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
-          <div className="flex items-center gap-4">
-            <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-brand-black">
+
+          <div className="flex flex-wrap items-center gap-3">
+            <label className="chip-interactive inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full border border-black/14 bg-canvas/80 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-black has-[:checked]:border-brand-orange-ink has-[:checked]:bg-brand-orange/10 has-[:checked]:text-brand-orange-ink">
               <input
                 type="checkbox"
                 checked={favoritesOnly}
@@ -188,25 +236,28 @@ export function PropertyExplorer({
                   setFavoritesOnly(e.target.checked);
                   triggerFilterFeedback();
                 }}
-                className="h-4 w-4 accent-brand-orange"
+                className="h-4 w-4 accent-brand-orange-btn"
               />
               <span>Saved Only</span>
             </label>
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate hover:text-brand-orange-ink"
+              className="link-arrow inline-flex min-h-9 items-center gap-1.5 px-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate transition-colors hover:text-brand-orange-ink focus-visible:text-brand-orange-ink"
             >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Reset</span>
+              <RotateCcw className="icon-spin-ccw h-3.5 w-3.5" aria-hidden="true" />
+              <span className="link-underline">Reset</span>
             </button>
           </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {/* Keyword Search */}
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="filter-query" className="text-xs font-semibold uppercase tracking-wider text-slate">
+          <div className="field-group flex flex-col gap-1.5">
+            <label
+              htmlFor="filter-query"
+              className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate"
+            >
               Keyword
             </label>
             <div className="relative">
@@ -220,15 +271,18 @@ export function PropertyExplorer({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Locality, penthouse, villa..."
-                className="h-11 w-full rounded-xl border border-black/15 bg-canvas/60 pl-9 pr-3 text-sm text-brand-black placeholder:text-slate/70 focus:border-brand-orange focus:bg-white focus:outline-none"
+                className="input-premium h-11 w-full rounded-[2px] border border-black/16 bg-canvas/55 pl-9 pr-3 text-sm text-brand-black placeholder:text-slate/70 focus:bg-white focus:outline-none"
               />
             </div>
           </div>
 
           {/* Purpose */}
           {!lockedPurpose && (
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="filter-purpose" className="text-xs font-semibold uppercase tracking-wider text-slate">
+            <div className="field-group flex flex-col gap-1.5">
+              <label
+                htmlFor="filter-purpose"
+                className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate"
+              >
                 Transaction
               </label>
               <select
@@ -249,8 +303,11 @@ export function PropertyExplorer({
           )}
 
           {/* Location */}
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="filter-locality" className="text-xs font-semibold uppercase tracking-wider text-slate">
+          <div className="field-group flex flex-col gap-1.5">
+            <label
+              htmlFor="filter-locality"
+              className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate"
+            >
               Ahmedabad Locality
             </label>
             <select
@@ -272,8 +329,11 @@ export function PropertyExplorer({
           </div>
 
           {/* Property Type */}
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="filter-type" className="text-xs font-semibold uppercase tracking-wider text-slate">
+          <div className="field-group flex flex-col gap-1.5">
+            <label
+              htmlFor="filter-type"
+              className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate"
+            >
               Property Type
             </label>
             <select
@@ -295,8 +355,11 @@ export function PropertyExplorer({
           </div>
 
           {/* BHK */}
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="filter-bhk" className="text-xs font-semibold uppercase tracking-wider text-slate">
+          <div className="field-group flex flex-col gap-1.5">
+            <label
+              htmlFor="filter-bhk"
+              className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate"
+            >
               Configuration / BHK
             </label>
             <select
@@ -318,8 +381,11 @@ export function PropertyExplorer({
           </div>
 
           {/* Budget */}
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="filter-budget" className="text-xs font-semibold uppercase tracking-wider text-slate">
+          <div className="field-group flex flex-col gap-1.5">
+            <label
+              htmlFor="filter-budget"
+              className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate"
+            >
               Budget Tier
             </label>
             <select
@@ -339,8 +405,11 @@ export function PropertyExplorer({
           </div>
 
           {/* Min Area */}
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="filter-area" className="text-xs font-semibold uppercase tracking-wider text-slate">
+          <div className="field-group flex flex-col gap-1.5">
+            <label
+              htmlFor="filter-area"
+              className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate"
+            >
               Minimum Area
             </label>
             <select
@@ -360,8 +429,11 @@ export function PropertyExplorer({
           </div>
 
           {/* Availability */}
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="filter-availability" className="text-xs font-semibold uppercase tracking-wider text-slate">
+          <div className="field-group flex flex-col gap-1.5">
+            <label
+              htmlFor="filter-availability"
+              className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate"
+            >
               Availability
             </label>
             <select
@@ -384,49 +456,56 @@ export function PropertyExplorer({
         </div>
       </search>
 
-      {/* Results Count */}
-      <div className="flex items-center justify-between text-xs font-medium uppercase tracking-widest text-slate">
-        <span>
-          Showing {filtered.length} {filtered.length === 1 ? "listing" : "listings"}
+      {/* Results Header */}
+      <div className="flex items-center justify-between border-b border-black/10 pb-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-slate">
+        <span className="tabular-nums">
+          Showing {String(filtered.length).padStart(2, "0")}{" "}
+          {filtered.length === 1 ? "Listing" : "Listings"}
         </span>
+        <span>Ahmedabad Portfolio</span>
       </div>
 
-      {/* Loading Skeleton or Results */}
+      {/* Results Grid */}
       {isFiltering ? (
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3" aria-busy="true">
           {[1, 2, 3].map((n) => (
             <div
               key={n}
-              className="h-[430px] animate-pulse rounded-2xl border border-black/10 bg-white p-5"
+              className="h-[440px] animate-pulse rounded-[4px] border border-black/10 bg-surface p-5"
             >
-              <div className="h-56 w-full rounded-xl bg-canvas-alt" />
-              <div className="mt-5 h-4 w-2/3 rounded bg-canvas-alt" />
-              <div className="mt-3 h-6 w-4/5 rounded bg-canvas-alt" />
-              <div className="mt-6 h-10 w-full rounded bg-canvas-alt" />
+              <div className="h-56 w-full rounded-[2px] bg-canvas-alt" />
+              <div className="mt-5 h-4 w-2/3 rounded-[2px] bg-canvas-alt" />
+              <div className="mt-3 h-6 w-4/5 rounded-[2px] bg-canvas-alt" />
+              <div className="mt-6 h-10 w-full rounded-[2px] bg-canvas-alt" />
             </div>
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="editorial-card rounded-2xl px-6 py-16 text-center">
-          <h3 className="font-editorial text-2xl text-brand-black">
+        <div className="editorial-card rounded-[4px] px-6 py-20 text-center">
+          <h3 className="font-editorial text-3xl text-brand-black">
             No Matching Listings
           </h3>
-          <p className="mx-auto mt-2 max-w-md text-sm text-slate">
+          <p className="mx-auto mt-3 max-w-md text-sm text-slate">
             Adjust your locality, configuration, or saved filter criteria to explore
             available properties.
           </p>
-          <button
-            type="button"
+          <PremiumButton
             onClick={resetFilters}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-black px-6 py-3 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-brand-orange-btn"
+            variant="dark"
+            size="md"
+            className="mt-7"
           >
             Clear All Filters
-          </button>
+          </PremiumButton>
         </div>
       ) : (
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((property) => (
-            <PropertyCard key={property.id} property={property} />
+          {filtered.map((property, idx) => (
+            <PropertyCard
+              key={property.id}
+              property={property}
+              indexLabel={String(idx + 1).padStart(2, "0")}
+            />
           ))}
         </div>
       )}

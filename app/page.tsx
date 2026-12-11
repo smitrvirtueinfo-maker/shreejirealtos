@@ -12,101 +12,121 @@ import {
   Compass,
   FileCheck2,
   MapPin,
-  Box,
-  Camera,
-  Users,
-  BarChart3,
-  CheckCircle2,
 } from "lucide-react";
 import { HeroSection } from "@/components/home/HeroSection";
+import { PersistentNoirBackdrop } from "@/components/home/PersistentNoirBackdrop";
 import { FeaturedPropertiesSection } from "@/components/home/FeaturedPropertiesSection";
-import { SectionHeader } from "@/components/shared/SectionHeader";
-import { EditorialReveal, StaggerContainer } from "@/components/shared/MotionPrimitives";
-import { ProjectCard } from "@/components/projects/ProjectCard";
+import { AhmedabadCorridorExplorer } from "@/components/home/AhmedabadCorridorExplorer";
+import { SellerJourneySection } from "@/components/home/SellerJourneySection";
+import { SmartAdvisoryTools } from "@/components/home/SmartAdvisoryTools";
 import { BuilderPartnersCarousel } from "@/components/home/BuilderPartnersCarousel";
+import { ArchitecturalMarquee } from "@/components/shared/ArchitecturalMarquee";
+import {
+  RouteTransitionSurface,
+  SharedElementTransition,
+} from "@/components/shared/RouteTransition";
+import { DistortionImage } from "@/components/shared/DistortionImage";
+import { SectionHeader } from "@/components/shared/SectionHeader";
+import {
+  Container,
+  Eyebrow,
+  Hairline,
+  Section,
+} from "@/components/shared/Primitives";
+import {
+  ClipPathWipe,
+  CountUpMetric,
+  ImageClipReveal,
+  StaggerContainer,
+} from "@/components/shared/MotionPrimitives";
+import { PremiumButton } from "@/components/shared/PremiumButton";
 import {
   MOCK_PROPERTIES,
   MOCK_PROJECTS,
   AHMEDABAD_LOCALITIES,
   PARTNER_PLACEHOLDERS,
   TESTIMONIAL_PLACEHOLDERS,
-  MOCK_BLOG_POSTS,
+  ADVISORY_SERVICES,
 } from "@/data/mockData";
+import { cn } from "@/lib/utils";
 
 const CATEGORIES = [
   {
+    index: "01",
     title: "Sell With Shreeji",
     desc: "Exclusive seller mandates, architectural presentation, and qualified HNI buyer placement.",
     href: "/contact?interest=Asset+Disposition+%2F+Selling",
     icon: TrendingUp,
+    featured: true,
   },
   {
+    index: "02",
     title: "Residential Sanctuaries",
     desc: "Sky residences, penthouses, and independent courtyard villas across West Ahmedabad.",
     href: "/properties/residential",
     icon: Home,
+    featured: false,
   },
   {
+    index: "03",
     title: "Grade-A Commercial",
     desc: "Grade-A corporate offices and flagship retail along SG Highway & GIFT corridor.",
     href: "/properties/commercial",
     icon: Building2,
+    featured: false,
   },
   {
+    index: "04",
     title: "Executive Leasing",
     desc: "Turnkey residences curated for corporate leadership, NRIs, and families.",
     href: "/properties?purpose=rent",
     icon: KeyRound,
-  },
-];
-
-const SELLER_STEPS = [
-  {
-    step: "01",
-    title: "Micro-Market Valuation & Positioning",
-    desc: "Data-backed pricing benchmarks across Ambli–Bopal, SBR, Thaltej, and SG Highway—avoiding underpricing or stale portal exposure.",
-    icon: BarChart3,
-  },
-  {
-    step: "02",
-    title: "Editorial Staging & 360° 3D Twin",
-    desc: "Curated architectural photography, floor-plan clarity, and interactive 3D walkthroughs that command attention from serious buyers.",
-    icon: Camera,
-  },
-  {
-    step: "03",
-    title: "Qualified HNI & Family-Office Outreach",
-    desc: "Discreet circulation to pre-screened domestic, NRI, and institutional buyers—eliminating unvetted walk-ins.",
-    icon: Users,
-  },
-  {
-    step: "04",
-    title: "Title, RERA & Closing Stewardship",
-    desc: "Structured negotiation, documentation diligence, and coordinated handover through closing.",
-    icon: CheckCircle2,
+    featured: false,
   },
 ];
 
 const ADVANTAGES = [
   {
+    index: "01",
     title: "Architectural Curation",
     desc: "Evaluated for natural light, spatial flow, acoustic privacy, and lasting build quality.",
     icon: Compass,
   },
   {
+    index: "02",
     title: "RERA & Title Diligence",
     desc: "Structured verification of GUJRERA records, approved plans, and developer track records.",
     icon: FileCheck2,
   },
   {
+    index: "03",
     title: "Micro-Market Depth",
     desc: "Hyper-local intelligence across SBR, Ambli–Bopal, Prahlad Nagar, and GIFT corridors.",
     icon: MapPin,
   },
   {
+    index: "04",
     title: "Discreet Private Desk",
     desc: "Confidential representation for property owners, family offices, NRIs, and corporates.",
     icon: ShieldCheck,
+  },
+];
+
+const MARQUEE_ITEMS = [
+  ...AHMEDABAD_LOCALITIES.map((loc, idx) => ({
+    id: loc.id,
+    label: loc.name,
+    meta: `0${idx + 1} · ${loc.corridor}`,
+  })),
+  {
+    id: "practice-rera",
+    label: "GUJRERA Due Diligence",
+    meta: "Private Advisory",
+  },
+  {
+    id: "practice-south-bopal",
+    label: "South Bopal Advisory Desk",
+    meta: "Ahmedabad, Gujarat",
   },
 ];
 
@@ -114,89 +134,231 @@ export default function HomePage() {
   const featuredProperties = MOCK_PROPERTIES.filter((p) => p.featured);
 
   return (
-    <div className="bg-white text-brand-black">
+    <RouteTransitionSurface>
+      <div className="relative bg-obsidian text-brand-black">
+      {/* Persistent WebGL Architectural Monolith (active below hero, idle-mounted) */}
+      <PersistentNoirBackdrop />
+
+      {/* 01. Monumental Scroll-Driven 3D Hero Transformation */}
       <HeroSection />
 
-      {/* Band 1: Signature Property Seller Mandate Showcase (Pure Black Contrast Band) */}
-      <section
-        id="seller-advisory"
-        className="relative overflow-hidden border-y border-brand-orange/35 bg-brand-black py-20 text-white md:py-28"
+      {/* 02. Scroll-Velocity Reactive Corridors & Trust Strip */}
+      <div className="relative z-10">
+        <ArchitecturalMarquee items={MARQUEE_ITEMS} tone="dark" />
+      </div>
+
+      {/* 03. Featured Properties — Editorial Showcase (Warm Limestone) */}
+      <ClipPathWipe className="relative z-10">
+        <Section tone="ivory" spacing="editorial" hairlineBottom className="bg-canvas/96">
+        <Container>
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <SectionHeader
+              index="01"
+              eyebrow="Curated Showcase"
+              title={
+                <>
+                  Featured Residences &amp;{" "}
+                  <span className="italic text-brand-orange-ink">
+                    Commercial Spaces
+                  </span>
+                </>
+              }
+              description="Illustrative portfolio demonstrating how Shreeji Realtors positions residential and commercial mandates."
+            />
+            <PremiumButton
+              href="/properties"
+              variant="outline"
+              size="md"
+              className="self-start md:self-auto"
+            >
+              <span>View All Properties</span>
+              <ArrowUpRight className="arrow-tr h-4 w-4" aria-hidden="true" />
+            </PremiumButton>
+          </div>
+
+          <FeaturedPropertiesSection initialProperties={featuredProperties} />
+        </Container>
+      </Section>
+      </ClipPathWipe>
+
+      {/* 04. Landmark Projects — Dark Split-Screen Sticky Showcase (Obsidian) */}
+      <ClipPathWipe className="relative z-10">
+      <Section
+        tone="noir"
+        spacing="editorial"
+        grid
+        grain
+        glow="top-right"
+        hairlineBottom
+        className="bg-obsidian/92"
       >
-        <div
-          className="bg-arch-grid-dark pointer-events-none absolute inset-0 opacity-65"
-          aria-hidden="true"
-        />
-        <div className="relative z-10 mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <div className="grid items-start gap-12 lg:grid-cols-12">
-            <EditorialReveal className="lg:col-span-5">
+        <Container>
+          <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
+            {/* Left Sticky Dossier */}
+            <div className="lg:sticky lg:top-28 lg:col-span-4">
               <SectionHeader
+                index="02"
                 tone="dark"
-                eyebrow="For Property Owners & Sellers"
-                title="Position Your Asset Before Qualified Capital."
-                description="High-value villas, penthouses, and commercial properties deserve curated architectural storytelling—not crowded classified listings."
+                eyebrow="Landmark Developments"
+                title={
+                  <>
+                    Featured{" "}
+                    <span className="italic text-brand-orange">Ahmedabad</span>{" "}
+                    Projects
+                  </>
+                }
+                description="Explore flagship residential enclaves and commercial landmarks across Ahmedabad's premier corridors."
               />
-              <p className="mt-5 text-sm leading-relaxed text-slate-light sm:text-base">
-                As your dedicated disposition advisor in Ahmedabad, Shreeji
-                Realtors manages valuation benchmarking, 3D visual presentation,
-                private buyer qualification, and closing coordination under a
-                single confidential mandate.
-              </p>
 
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Link
-                  href="/contact?interest=Asset+Disposition+%2F+Selling"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-orange-btn px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-white hover:text-brand-black"
-                >
-                  <span>Request Private Valuation</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/services#exclusive-mandates-selling"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/30 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:border-brand-orange hover:text-brand-orange"
-                >
-                  <span>Seller Mandate Scope</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+              <Hairline tone="dark" className="my-8" />
+
+              <dl className="grid grid-cols-2 gap-6">
+                <div>
+                  <dt className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-light">
+                    Showcase Projects
+                  </dt>
+                  <dd className="mt-1 font-editorial text-4xl font-medium text-white">
+                    <CountUpMetric value={MOCK_PROJECTS.length} padZero />
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-light">
+                    Corridors Mapped
+                  </dt>
+                  <dd className="mt-1 font-editorial text-4xl font-medium text-ember">
+                    <CountUpMetric value={AHMEDABAD_LOCALITIES.length} padZero />
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="mt-9">
+                <PremiumButton href="/projects" variant="ghost-orange" size="md">
+                  <span>All Projects</span>
+                  <ArrowUpRight className="arrow-tr h-4 w-4" aria-hidden="true" />
+                </PremiumButton>
               </div>
-            </EditorialReveal>
+            </div>
 
-            <StaggerContainer className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
-              {SELLER_STEPS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.step}
-                    data-stagger-item
-                    className="editorial-card-dark flex flex-col justify-between rounded-2xl p-6 sm:p-7 hover:border-brand-orange/60 transition-colors"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span className="font-editorial text-2xl font-semibold text-brand-orange">
-                          {item.step}
-                        </span>
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand-orange/45 bg-brand-orange/15 text-brand-orange">
-                          <Icon className="h-5 w-5" aria-hidden="true" />
-                        </div>
+            {/* Right Immersive Numbered Project Stack */}
+            <div className="space-y-10 lg:col-span-8">
+              {MOCK_PROJECTS.map((project, idx) => (
+                <article
+                  key={project.id}
+                  data-cursor="explore"
+                  className="editorial-card-dark hover-lift group overflow-hidden rounded-[4px]"
+                >
+                  <ImageClipReveal className="hover-zoom hover-sheen relative aspect-[16/9] w-full overflow-hidden bg-obsidian">
+                    <SharedElementTransition name={`project-hero-${project.slug}`}>
+                      <div className="relative h-full w-full">
+                        <DistortionImage
+                          src={project.heroImage}
+                          alt={project.name}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 62vw"
+                          className="h-full w-full"
+                        />
                       </div>
-                      <h3 className="mt-5 font-editorial text-2xl font-medium text-white">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-slate-light">
-                        {item.desc}
-                      </p>
+                    </SharedElementTransition>
+                    <div className="hover-zoom-overlay pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/25 to-transparent opacity-90 group-hover:opacity-100" />
+                    <div className="absolute left-5 top-5 z-10 flex items-center gap-3">
+                      <span className="rounded-full bg-brand-orange-btn px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white">
+                        {project.type}
+                      </span>
+                      <span className="rounded-full border border-white/25 bg-obsidian/70 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-white/90 backdrop-blur-md">
+                        {project.status}
+                      </span>
+                    </div>
+                    <span className="tabular-nums pointer-events-none absolute bottom-4 right-5 z-10 font-editorial text-5xl font-medium leading-none text-white/25 sm:text-6xl">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                  </ImageClipReveal>
+
+                  <div className="p-6 sm:p-8">
+                    <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-orange">
+                      <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>{project.locality}</span>
+                    </div>
+
+                    <div className="mt-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                      <div>
+                        <h3 className="hover-title-dark font-editorial text-3xl font-medium tracking-tight text-white sm:text-4xl">
+                          <Link
+                            href={`/projects/${project.slug}`}
+                            transitionTypes={["nav-forward"]}
+                          >
+                            {project.name}
+                          </Link>
+                        </h3>
+                        <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-light">
+                          {project.tagline}
+                        </p>
+                      </div>
+                      <Link
+                        href={`/projects/${project.slug}`}
+                        transitionTypes={["nav-forward"]}
+                        className="link-arrow inline-flex shrink-0 items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-orange transition-colors hover:text-white focus-visible:text-white"
+                      >
+                        <span className="link-underline">Explore Project</span>
+                        <ArrowUpRight className="arrow-tr h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </div>
+
+                    <div className="mt-6 grid grid-cols-2 gap-6 border-t border-white/12 pt-5 text-xs">
+                      <div>
+                        <span className="block text-[10px] uppercase tracking-[0.2em] text-slate-light">
+                          Configurations
+                        </span>
+                        <span className="mt-1 block font-medium text-white">
+                          {project.configurations}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="block text-[10px] uppercase tracking-[0.2em] text-slate-light">
+                          Area Range
+                        </span>
+                        <span className="mt-1 block tabular-nums font-medium text-white">
+                          {project.areaRange}
+                        </span>
+                      </div>
                     </div>
                   </div>
-                );
-              })}
-            </StaggerContainer>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </Container>
+      </Section>
+      </ClipPathWipe>
 
-      {/* Band 2: Advisory & Property Categories (Crisp Light Grey Canvas Band) */}
-      <section className="border-b border-black/10 bg-canvas py-16 md:py-20">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <StaggerContainer className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {/* 05. Pinned 4-Step Seller Journey Storytelling (Warm White) */}
+      <div className="relative z-10">
+        <SellerJourneySection />
+      </div>
+
+      {/* 06. Asymmetric Practice Bento & The Advisory Standard (Layered Charcoal) */}
+      <ClipPathWipe className="relative z-10">
+      <Section tone="charcoal" spacing="editorial" grid hairlineBottom className="bg-brand-black-soft/92">
+        <Container>
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <SectionHeader
+              index="04"
+              tone="dark"
+              eyebrow="The Advisory Practice"
+              title={
+                <>
+                  Why Discerning Owners &amp; Buyers{" "}
+                  <span className="italic text-brand-orange">Choose Shreeji</span>
+                </>
+              }
+            />
+            <PremiumButton href="/services" variant="outline-dark" size="md">
+              <span>All {ADVISORY_SERVICES.length} Practices</span>
+              <ArrowUpRight className="arrow-tr h-4 w-4" aria-hidden="true" />
+            </PremiumButton>
+          </div>
+
+          {/* Asymmetric Bento Grid of Categories */}
+          <StaggerContainer className="mt-12 grid gap-5 lg:grid-cols-12">
             {CATEGORIES.map((cat) => {
               const Icon = cat.icon;
               return (
@@ -204,358 +366,244 @@ export default function HomePage() {
                   key={cat.title}
                   href={cat.href}
                   data-stagger-item
-                  className="editorial-card group flex flex-col justify-between rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1 hover:border-brand-orange/70 hover:shadow-[0_20px_44px_-16px_rgba(0,0,0,0.16)]"
+                  className={cn(
+                    "editorial-card-dark hover-lift group flex flex-col justify-between rounded-[4px] p-7 sm:p-8",
+                    cat.featured ? "lg:col-span-6 border-brand-orange/35" : "lg:col-span-2"
+                  )}
                 >
                   <div>
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-brand-orange/40 bg-brand-orange/10 text-brand-orange-ink">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="tabular-nums font-editorial text-2xl text-ember">
+                        {cat.index}
+                      </span>
+                      <div className="hover-icon-box flex h-10 w-10 items-center justify-center rounded-[2px] border border-white/15 bg-white/5 text-brand-orange">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </div>
                     </div>
-                    <h2 className="mt-5 font-editorial text-2xl font-medium text-brand-black transition-colors group-hover:text-brand-orange-ink">
+                    <h3
+                      className={cn(
+                        "hover-title-dark mt-6 font-editorial font-medium text-white",
+                        cat.featured ? "text-3xl sm:text-4xl" : "text-2xl"
+                      )}
+                    >
                       {cat.title}
-                    </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-slate">
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-light">
                       {cat.desc}
                     </p>
                   </div>
-                  <div className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-orange-ink">
-                    <span>Explore</span>
-                    <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
+                  <div className="mt-8 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-orange">
+                    <span className="link-underline">Explore</span>
+                    <ArrowRight className="arrow-r h-3.5 w-3.5" aria-hidden="true" />
                   </div>
                 </Link>
               );
             })}
           </StaggerContainer>
-        </div>
-      </section>
 
-      {/* Band 3: Featured Properties (Pure White Band) */}
-      <section className="relative bg-white py-20 md:py-28">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <SectionHeader
-              eyebrow="Curated Showcase"
-              title="Featured Residences & Commercial Spaces"
-              description="Illustrative portfolio demonstrating how Shreeji Realtors positions residential and commercial mandates."
-            />
-            <Link
-              href="/properties"
-              className="inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-black/20 bg-canvas px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-brand-black transition-colors hover:border-brand-black hover:bg-brand-black hover:text-white md:self-auto"
-            >
-              <span>View All Properties</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <FeaturedPropertiesSection initialProperties={featuredProperties} />
-        </div>
-      </section>
-
-      {/* Band 4: Spatial Philosophy & 3D Presentation Split (Clean Canvas Band) */}
-      <section className="border-y border-black/10 bg-canvas py-20 md:py-28">
-        <div className="mx-auto grid max-w-[1360px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
-          <EditorialReveal className="lg:col-span-6">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-black/10 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.22)]">
-              <Image
-                src="/images/ahmedabad-courtyard.jpg"
-                alt="Ahmedabad architectural courtyard residence"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-xl bg-white/96 px-4 py-3 text-brand-black backdrop-blur-md">
-                <div>
-                  <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-orange-ink">
-                    Immersive Seller &amp; Buyer Tooling
-                  </div>
-                  <div className="font-editorial text-lg font-medium">
-                    Interactive 360&deg; Spatial Walkthroughs
-                  </div>
-                </div>
-                <Box className="h-5 w-5 shrink-0 text-brand-orange" aria-hidden="true" />
-              </div>
-            </div>
-          </EditorialReveal>
-
-          <EditorialReveal delay={0.12} className="lg:col-span-6">
-            <SectionHeader
-              eyebrow="Spatial Philosophy"
-              title="Where Life Finds Its Address."
-              description="Shreeji Realtors approaches real estate as architectural stewardship—pairing deep knowledge of Ahmedabad's neighborhoods with immersive 3D presentation."
-            />
-            <p className="mt-5 text-sm leading-relaxed text-slate sm:text-base">
-              For sellers, high-caliber visual direction and interactive 3D
-              exploration pre-qualify outstation NRI and executive buyers before
-              the first physical tour. For buyers, it brings complete spatial
-              clarity to every floor plan, orientation, and courtyard.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link
-                href="/about"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-black px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-brand-orange-btn"
-              >
-                <span>Our Story</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/3d-experience"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-black/20 bg-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-black transition-colors hover:border-brand-orange hover:text-brand-orange-ink"
-              >
-                <Box className="h-4 w-4 text-brand-orange" aria-hidden="true" />
-                <span>Launch 3D Experience</span>
-              </Link>
-            </div>
-          </EditorialReveal>
-        </div>
-      </section>
-
-      {/* Band 5: Featured Projects (Pure Black Contrast Band) */}
-      <section className="bg-brand-black py-20 text-white md:py-28">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <SectionHeader
-              tone="dark"
-              eyebrow="Landmark Developments"
-              title="Featured Ahmedabad Projects"
-              description="Select 3D View on any project to inspect gardens, interiors, floor plans, and amenities in 360°."
-            />
-            <Link
-              href="/projects"
-              className="inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-brand-orange/70 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-brand-orange transition-colors hover:bg-brand-orange-btn hover:border-brand-orange-btn hover:text-white md:self-auto"
-            >
-              <span>All Projects</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <StaggerContainer className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {MOCK_PROJECTS.map((project) => (
-              <ProjectCard key={project.id} project={project} tone="dark" />
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
-      {/* Band 6: Signature Ahmedabad Localities (Pure White Band) */}
-      <section className="bg-white py-20 md:py-28">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <SectionHeader
-            eyebrow="Ahmedabad Corridors"
-            title="Signature Localities We Serve"
-            description="Deep micro-market coverage across Ahmedabad's premier residential and commercial corridors."
-          />
-
-          <StaggerContainer className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {AHMEDABAD_LOCALITIES.map((loc) => (
-              <Link
-                key={loc.id}
-                href={`/properties?locality=${encodeURIComponent(loc.name)}`}
-                data-stagger-item
-                className="group relative flex min-h-[250px] flex-col justify-end overflow-hidden rounded-2xl border border-black/10 p-6 text-white shadow-sm transition-shadow hover:shadow-xl"
-              >
-                <Image
-                  src={loc.image}
-                  alt={`${loc.name} Ahmedabad`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/92 via-black/45 to-transparent" />
-                <div className="relative z-10">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-orange">
-                    {loc.corridor}
-                  </span>
-                  <h3 className="mt-1 font-editorial text-2xl font-medium text-white">
-                    {loc.name}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-white/85">
-                    {loc.profile}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
-      {/* Band 7: Advisory Standard, Partners & Reflections (Clean Canvas Band) */}
-      <section className="border-y border-black/10 bg-canvas py-20 md:py-28">
-        <div className="mx-auto max-w-[1360px] space-y-20 px-5 sm:px-8 lg:px-12">
-          <div>
-            <SectionHeader
-              align="center"
-              eyebrow="The Advisory Standard"
-              title="Why Discerning Owners & Buyers Choose Shreeji"
-            />
-
-            <StaggerContainer className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {ADVANTAGES.map((adv) => {
-                const Icon = adv.icon;
-                return (
-                  <div
-                    key={adv.title}
-                    data-stagger-item
-                    className="editorial-card rounded-2xl p-7"
-                  >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-brand-orange/40 bg-brand-orange/10 text-brand-orange-ink">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
+          {/* Architectural Hairline Pillars */}
+          <div className="mt-14 grid gap-px overflow-hidden rounded-[4px] border border-white/12 bg-white/12 sm:grid-cols-2 lg:grid-cols-4">
+            {ADVANTAGES.map((adv) => {
+              const Icon = adv.icon;
+              return (
+                <div
+                  key={adv.title}
+                  className="group flex flex-col justify-between bg-brand-black-soft p-7 transition-colors hover:bg-surface-elevated"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="tabular-nums text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-orange">
+                        {adv.index}
+                      </span>
+                      <Icon className="h-4 w-4 text-ember" aria-hidden="true" />
                     </div>
-                    <h3 className="mt-5 font-editorial text-2xl font-medium text-brand-black">
+                    <h3 className="mt-5 font-editorial text-2xl font-medium text-white">
                       {adv.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate">
+                    <p className="mt-2.5 text-sm leading-relaxed text-slate-light">
                       {adv.desc}
                     </p>
                   </div>
-                );
-              })}
-            </StaggerContainer>
+                </div>
+              );
+            })}
+          </div>
+        </Container>
+      </Section>
+      </ClipPathWipe>
+
+      {/* 07. Signature Ahmedabad Corridors — Real Google Map Explorer (Warm Limestone) */}
+      <ClipPathWipe className="relative z-10">
+      <Section tone="ivory" spacing="editorial" hairlineBottom className="bg-canvas/96">
+        <Container>
+          <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <SectionHeader
+              index="05"
+              eyebrow="Ahmedabad Corridors"
+              title="Interactive Corridor Explorer"
+              description="Explore Ahmedabad's premier residential and commercial corridors directly on Google Maps and inspect curated listings across every highlighted belt."
+            />
+            <span className="tabular-nums text-[11px] font-semibold uppercase tracking-[0.22em] text-slate">
+              0{AHMEDABAD_LOCALITIES.length} Active Corridors
+            </span>
           </div>
 
+          <AhmedabadCorridorExplorer
+            localities={AHMEDABAD_LOCALITIES}
+            properties={MOCK_PROPERTIES}
+          />
+        </Container>
+      </Section>
+      </ClipPathWipe>
+
+      {/* 07B. Smart Advisory Suite — EMI Planner & Budget Matcher (Obsidian) */}
+      <Section tone="noir" spacing="editorial" hairlineBottom className="relative z-10 bg-obsidian/96">
+        <Container>
+          <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <SectionHeader
+              index="06"
+              tone="dark"
+              eyebrow="Smart Acquisition Tools"
+              title="Financing & Portfolio Matcher"
+              description="Model monthly outlays and dynamically match curated Ahmedabad residences to your acquisition tier."
+            />
+            <PremiumButton href="/3d-experience" variant="ghost-orange" size="sm">
+              <span>Launch 3D &amp; 360° Studio</span>
+              <ArrowUpRight className="arrow-tr h-3.5 w-3.5" aria-hidden="true" />
+            </PremiumButton>
+          </div>
+
+          <SmartAdvisoryTools properties={MOCK_PROPERTIES} />
+        </Container>
+      </Section>
+
+      {/* 08. Builder Partners & Client Reflections (Warm White) */}
+      <ClipPathWipe className="relative z-10">
+      <Section tone="white" spacing="editorial" hairlineBottom>
+        <Container className="space-y-24">
           <div>
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <SectionHeader
+                index="07"
                 eyebrow="Developer Network"
                 title="Builder Partners"
                 description="Reserved for verified Ahmedabad developer alliances."
               />
               <Link
                 href="/partners"
-                className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-orange-ink hover:underline"
+                className="link-arrow inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-orange-ink"
               >
-                View Partners &rarr;
+                <span className="link-underline">View Partners</span>
+                <ArrowRight className="arrow-r h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
-            <div className="mt-8">
+            <div className="mt-10">
               <BuilderPartnersCarousel partners={PARTNER_PLACEHOLDERS} />
             </div>
           </div>
 
+          <Hairline />
+
           <div>
             <SectionHeader
+              index="08"
               eyebrow="Client Reflections"
               title="Verified Testimonials"
               description="Client endorsements are published after backend verification."
             />
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
-              {TESTIMONIAL_PLACEHOLDERS.map((item) => (
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
+              {TESTIMONIAL_PLACEHOLDERS.map((item, idx) => (
                 <blockquote
                   key={item.id}
-                  className="editorial-card flex flex-col justify-between rounded-2xl p-7"
+                  className="editorial-card hover-lift flex flex-col justify-between rounded-[4px] p-7 sm:p-8"
                 >
-                  <p className="font-editorial text-lg italic leading-relaxed text-brand-black">
-                    {item.quote}
-                  </p>
+                  <div>
+                    <div className="flex items-center justify-between border-b border-black/10 pb-4">
+                      <span
+                        aria-hidden="true"
+                        className="font-editorial text-4xl leading-none text-brand-orange-ink"
+                      >
+                        &ldquo;
+                      </span>
+                      <span className="tabular-nums text-[10px] font-semibold uppercase tracking-[0.22em] text-slate">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <p className="mt-5 font-editorial text-lg italic leading-relaxed text-brand-black">
+                      {item.quote}
+                    </p>
+                  </div>
                   <footer className="mt-6 border-t border-black/10 pt-4">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-brand-orange-ink">
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-orange-ink">
                       {item.clientLabel}
                     </div>
-                    <div className="mt-0.5 text-xs text-slate">{item.context}</div>
+                    <div className="mt-1 text-xs text-slate">{item.context}</div>
                   </footer>
                 </blockquote>
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </Container>
+      </Section>
+      </ClipPathWipe>
 
-      {/* Band 8: Market Journal (Pure White Band) */}
-      <section className="bg-white py-20 md:py-28">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <SectionHeader
-              eyebrow="Market Journal"
-              title="Insights & Architectural Perspectives"
-            />
-            <Link
-              href="/blog"
-              className="inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-black/20 bg-canvas px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-brand-black transition-colors hover:bg-brand-black hover:text-white md:self-auto"
-            >
-              <span>Read All Articles</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
-            {MOCK_BLOG_POSTS.map((post) => (
-              <article
-                key={post.id}
-                className="editorial-card group flex flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-brand-orange/70"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-canvas-alt">
-                  <Image
-                    src={post.image}
-                    alt={post.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-brand-orange-ink">
-                    <span>{post.category}</span>
-                    <span className="font-medium text-slate">{post.readTime}</span>
-                  </div>
-                  <h3 className="mt-3 font-editorial text-2xl font-medium leading-snug text-brand-black transition-colors group-hover:text-brand-orange-ink">
-                    <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-                  </h3>
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate">
-                    {post.excerpt}
-                  </p>
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-black hover:text-brand-orange-ink"
-                  >
-                    <span>Read Article</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-brand-orange" aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Band 9: Closing Private Advisory & Seller CTA (Pure Black Contrast Band) */}
-      <section className="relative overflow-hidden border-t border-brand-orange/35 bg-brand-black py-20 text-white md:py-24">
+      {/* 09. Closing Cinematic Private Advisory & Seller CTA (Obsidian) */}
+      <section className="noir-grain relative z-10 overflow-hidden bg-obsidian/92 py-24 text-white md:py-32">
+        <Image
+          src="/images/hero-architecture.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover opacity-22"
+        />
         <div
-          className="pointer-events-none absolute right-0 top-0 h-80 w-80 rounded-full bg-brand-orange/15 blur-[120px]"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/88 to-obsidian/65"
+        />
+        <div
+          className="pointer-events-none absolute -right-12 top-0 h-96 w-96 rounded-full bg-brand-orange/18 blur-[140px]"
           aria-hidden="true"
         />
-        <div className="relative z-10 mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-8 px-5 sm:px-8 lg:flex-row lg:items-center lg:px-12">
-          <div className="max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-orange">
-              Private Advisory &amp; Seller Desk
-            </span>
-            <h2 className="mt-3 font-editorial text-3xl font-medium text-white sm:text-5xl">
-              Planning to Sell, Lease, or Acquire in Ahmedabad?
-            </h2>
-            <p className="mt-4 text-base text-slate-light">
-              Connect with our South Bopal advisory desk for confidential
-              property valuations, exclusive disposition mandates, or curated
-              private viewings.
-            </p>
+
+        <Container className="relative z-10">
+          <div className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <Eyebrow tone="dark" className="mb-5">
+                Private Advisory &amp; Seller Desk
+              </Eyebrow>
+              <h2 className="text-display-section text-white">
+                Planning to Sell, Lease, or Acquire{" "}
+                <span className="italic text-brand-orange">in Ahmedabad?</span>
+              </h2>
+              <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-light sm:text-base">
+                Connect with our South Bopal advisory desk for confidential
+                property valuations, exclusive disposition mandates, or curated
+                private viewings.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-4">
+              <PremiumButton
+                href="/contact?interest=Asset+Disposition+%2F+Selling"
+                variant="primary-dark"
+                size="lg"
+                sheen
+              >
+                <span>Request Seller Valuation</span>
+                <ArrowUpRight className="arrow-tr h-4 w-4" aria-hidden="true" />
+              </PremiumButton>
+              <PremiumButton
+                href="/contact"
+                variant="outline-dark"
+                size="lg"
+              >
+                <span>Book Consultation</span>
+              </PremiumButton>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-4">
-            <Link
-              href="/contact?interest=Asset+Disposition+%2F+Selling"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-orange-btn px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-white hover:text-brand-black"
-            >
-              <span>Request Seller Valuation</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/35 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:border-brand-orange hover:text-brand-orange"
-            >
-              <span>Book Consultation</span>
-            </Link>
-          </div>
-        </div>
+        </Container>
       </section>
-    </div>
+      </div>
+    </RouteTransitionSurface>
   );
 }

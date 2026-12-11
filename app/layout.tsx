@@ -4,7 +4,12 @@ import "./globals.css";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FavoritesProvider } from "@/components/shared/FavoritesContext";
+import { ImmersiveProvider } from "@/components/shared/ImmersiveContext";
+import { ArchitecturalPreloader } from "@/components/shared/ArchitecturalPreloader";
+import { ConversionDock } from "@/components/shared/ConversionDock";
 import { FloatingPropertySearch } from "@/components/shared/FloatingPropertySearch";
+import { ScrollProgressRail } from "@/components/shared/MotionPrimitives";
+import { ArchitecturalCursor } from "@/components/shared/ArchitecturalCursor";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -52,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${cormorant.variable} ${inter.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-white text-brand-black">
+      <body className="min-h-full flex flex-col bg-canvas text-brand-black antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -74,14 +79,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <FavoritesProvider>
-          <SiteHeader />
-          <main id="main-content" tabIndex={-1} className="flex-1">
-            {children}
-          </main>
-          <SiteFooter />
-          <FloatingPropertySearch />
-        </FavoritesProvider>
+        <ImmersiveProvider>
+          <ArchitecturalPreloader />
+          <ScrollProgressRail />
+          <ArchitecturalCursor />
+          <FavoritesProvider>
+            <SiteHeader />
+            <main id="main-content" tabIndex={-1} className="flex-1">
+              {children}
+            </main>
+            <SiteFooter />
+            <ConversionDock />
+            <FloatingPropertySearch />
+          </FavoritesProvider>
+        </ImmersiveProvider>
       </body>
     </html>
   );

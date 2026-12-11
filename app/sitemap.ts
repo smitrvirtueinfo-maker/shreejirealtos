@@ -11,12 +11,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/properties/residential",
     "/properties/commercial",
     "/projects",
+    "/3d-experience",
     "/services",
     "/partners",
     "/team",
     "/contact",
     "/blog",
-    "/3d-experience",
     "/privacy-policy",
     "/terms-and-conditions",
   ].map((route) => ({

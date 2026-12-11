@@ -4,6 +4,11 @@ import { notFound } from "next/navigation";
 import { MOCK_PROPERTIES } from "@/data/mockData";
 import { getProperties, getPropertyBySlug } from "@/services/api";
 import { PropertyDetailView } from "@/components/property/PropertyDetailView";
+import {
+  RouteTransitionSurface,
+  SuspenseEnterTransition,
+  SuspenseExitTransition,
+} from "@/components/shared/RouteTransition";
 
 export function generateStaticParams() {
   return MOCK_PROPERTIES.map((property) => ({ slug: property.slug }));
@@ -46,14 +51,23 @@ export default function PropertyDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-canvas pt-36 px-8">
-          <div className="mx-auto max-w-[1360px] h-96 animate-pulse rounded-2xl border border-black/10 bg-white" />
-        </div>
-      }
-    >
-      <PropertyDetailLoader params={params} />
-    </Suspense>
+    <RouteTransitionSurface>
+      <Suspense
+        fallback={
+          <SuspenseExitTransition>
+            <div className="min-h-screen bg-canvas">
+              <div className="h-80 bg-obsidian" />
+              <div className="mx-auto max-w-[1360px] px-5 py-10 sm:px-8 lg:px-12">
+                <div className="h-96 animate-pulse rounded-[4px] border border-black/10 bg-surface" />
+              </div>
+            </div>
+          </SuspenseExitTransition>
+        }
+      >
+        <SuspenseEnterTransition>
+          <PropertyDetailLoader params={params} />
+        </SuspenseEnterTransition>
+      </Suspense>
+    </RouteTransitionSurface>
   );
 }

@@ -1,7 +1,9 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
+import { RouteTransitionSurface } from "@/components/shared/RouteTransition";
 import { PropertyExplorer } from "@/components/property/PropertyExplorer";
+import { Container, Section } from "@/components/shared/Primitives";
 import { MOCK_PROPERTIES } from "@/data/mockData";
 
 export const metadata: Metadata = {
@@ -12,21 +14,28 @@ export const metadata: Metadata = {
 
 export default function CommercialPropertiesPage() {
   return (
-    <>
+    <RouteTransitionSurface>
       <PageHero
+        index="01.B"
         eyebrow="Commercial Portfolio"
-        title="Commercial & Corporate Spaces"
+        title={
+          <>
+            Commercial &amp;{" "}
+            <span className="italic text-brand-orange">Corporate Spaces</span>
+          </>
+        }
         description="Contiguous Grade-A office spaces and high-visibility retail showrooms across Ahmedabad's institutional business corridors."
         breadcrumbs={[
           { label: "Properties", href: "/properties" },
           { label: "Commercial" },
         ]}
+        backgroundImage="/images/commercial-tower.jpg"
       />
-      <section className="bg-canvas py-14 md:py-20">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+      <Section tone="ivory" spacing="compact">
+        <Container>
           <Suspense
             fallback={
-              <div className="h-96 animate-pulse rounded-2xl border border-black/10 bg-white" />
+              <div className="h-96 animate-pulse rounded-[4px] border border-black/10 bg-surface" />
             }
           >
             <PropertyExplorer
@@ -34,8 +43,8 @@ export default function CommercialPropertiesPage() {
               lockedPurpose="commercial"
             />
           </Suspense>
-        </div>
-      </section>
-    </>
+        </Container>
+      </Section>
+    </RouteTransitionSurface>
   );
 }

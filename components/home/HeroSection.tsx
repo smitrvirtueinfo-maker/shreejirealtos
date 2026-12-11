@@ -8,9 +8,10 @@ import {
   useSpring,
   useTransform,
   useMotionValueEvent,
-  useReducedMotion,
 } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
+import { useImmersive } from "@/components/shared/ImmersiveContext";
+import { useSceneActive } from "@/components/3d/useSceneActive";
 import { cn } from "@/lib/utils";
 
 const HD_FRAME_COUNT = 200;
@@ -21,12 +22,19 @@ function padFrame(n: number): string {
 }
 
 export function HeroSection() {
-  const shouldReduceMotion = useReducedMotion();
+  const { effectsDisabled } = useImmersive();
+  const shouldReduceMotion = effectsDisabled;
 
   const trackRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const targetProgressRef = useRef(0);
   const [canvasReady, setCanvasReady] = useState(false);
+
+  const isHeroActive = useSceneActive(trackRef, !shouldReduceMotion);
+  const isHeroActiveRef = useRef(isHeroActive);
+  useEffect(() => {
+    isHeroActiveRef.current = isHeroActive;
+  }, [isHeroActive]);
 
   const { scrollYProgress } = useScroll({
     target: trackRef,
@@ -60,6 +68,8 @@ export function HeroSection() {
   const scrollHintOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
 
   useEffect(() => {
+    if (shouldReduceMotion) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: false });
@@ -73,17 +83,20 @@ export function HeroSection() {
     const loaded: boolean[] = new Array(totalFrames).fill(false);
     let cancelled = false;
 
-    let currentFrame = shouldReduceMotion ? totalFrames - 1 : 0;
+    let currentFrame = 0;
     let lastDrawnIdx = -1;
     let rafId = 0;
 
     const updateCanvasSize = () => {
       const parent = canvas.parentElement;
+      const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = parent ? parent.clientWidth : window.innerWidth;
-      const h = parent ? parent.clientHeight : window.innerHeight;
-      const nextW = Math.max(1, Math.floor(w * dpr));
-      const nextH = Math.max(1, Math.floor(h * dpr));
+      const w =
+        rect.width > 0 ? rect.width : parent ? parent.clientWidth : window.innerWidth;
+      const h =
+        rect.height > 0 ? rect.height : parent ? parent.clientHeight : window.innerHeight;
+      const nextW = Math.max(1, Math.round(w * dpr));
+      const nextH = Math.max(1, Math.round(h * dpr));
       if (canvas.width !== nextW || canvas.height !== nextH) {
         canvas.width = nextW;
         canvas.height = nextH;
@@ -98,11 +111,13 @@ export function HeroSection() {
       const ih = img.naturalHeight || 810;
 
       const scale = Math.max(cw / iw, ch / ih);
-      const dw = iw * scale;
-      const dh = ih * scale;
-      const dx = (cw - dw) / 2;
-      const dy = (ch - dh) / 2;
+      const dw = Math.round(iw * scale);
+      const dh = Math.round(ih * scale);
+      const dx = Math.round((cw - dw) / 2);
+      const dy = Math.round((ch - dh) / 2);
 
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
       ctx.drawImage(img, dx, dy, dw, dh);
     };
 
@@ -117,35 +132,36 @@ export function HeroSection() {
 
     const tick = () => {
       if (cancelled) return;
-      const targetFrame = shouldReduceMotion
-        ? totalFrames - 1
-        : targetProgressRef.current * (totalFrames - 1);
-      const diff = targetFrame - currentFrame;
 
-      if (Math.abs(diff) > 0.02) {
-        currentFrame += diff * 0.26;
-      } else {
-        currentFrame = targetFrame;
-      }
+      if (isHeroActiveRef.current) {
+        const targetFrame = targetProgressRef.current * (totalFrames - 1);
+        const diff = targetFrame - currentFrame;
 
-      const desiredIdx = Math.min(
-        totalFrames - 1,
-        Math.max(0, Math.round(currentFrame))
-      );
-      const renderIdx = findNearestLoaded(desiredIdx);
+        if (Math.abs(diff) > 0.02) {
+          currentFrame += diff * 0.26;
+        } else {
+          currentFrame = targetFrame;
+        }
 
-      if (renderIdx !== -1 && renderIdx !== lastDrawnIdx) {
-        const img = images[renderIdx];
-        if (img && img.complete && img.naturalWidth > 0) {
-          drawCover(img);
-          lastDrawnIdx = renderIdx;
+        const desiredIdx = Math.min(
+          totalFrames - 1,
+          Math.max(0, Math.round(currentFrame))
+        );
+        const renderIdx = findNearestLoaded(desiredIdx);
+
+        if (renderIdx !== -1 && renderIdx !== lastDrawnIdx) {
+          const img = images[renderIdx];
+          if (img && img.complete && img.naturalWidth > 0) {
+            drawCover(img);
+            lastDrawnIdx = renderIdx;
+          }
         }
       }
 
       rafId = window.requestAnimationFrame(tick);
     };
 
-    // Multi-pass progressive load: keyframe 0/last first -> stride 16 -> stride 4 -> rest
+    // Multi-pass progressive load: keyframe 0 first -> stride 16 -> stride 4 -> rest
     const seen = new Set<number>();
     const order: number[] = [];
     const pushFrame = (i: number) => {
@@ -155,7 +171,7 @@ export function HeroSection() {
       }
     };
 
-    pushFrame(shouldReduceMotion ? totalFrames - 1 : 0);
+    pushFrame(0);
     for (let i = 0; i < totalFrames; i += 16) pushFrame(i);
     for (let i = 0; i < totalFrames; i += 4) pushFrame(i);
     for (let i = 0; i < totalFrames; i++) pushFrame(i);
@@ -171,14 +187,23 @@ export function HeroSection() {
       img.src = `${folder}/frame_${padFrame(frameIdx + 1)}.webp`;
       img.onload = () => {
         if (cancelled) return;
-        images[frameIdx] = img;
-        loaded[frameIdx] = true;
-        if (frameIdx === (shouldReduceMotion ? totalFrames - 1 : 0)) {
-          setCanvasReady(true);
-          drawCover(img);
-          lastDrawnIdx = frameIdx;
+        const markReady = () => {
+          if (cancelled) return;
+          images[frameIdx] = img;
+          loaded[frameIdx] = true;
+          if (frameIdx === 0) {
+            setCanvasReady(true);
+            drawCover(img);
+            lastDrawnIdx = frameIdx;
+          }
+          loadNext();
+        };
+
+        if (typeof img.decode === "function") {
+          img.decode().then(markReady).catch(markReady);
+        } else {
+          markReady();
         }
-        loadNext();
       };
       img.onerror = () => {
         if (cancelled) return;
@@ -191,12 +216,19 @@ export function HeroSection() {
       loadNext();
     }
 
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => updateCanvasSize())
+        : null;
+    resizeObserver?.observe(canvas);
+
     window.addEventListener("resize", updateCanvasSize, { passive: true });
     rafId = window.requestAnimationFrame(tick);
 
     return () => {
       cancelled = true;
       window.cancelAnimationFrame(rafId);
+      resizeObserver?.disconnect();
       window.removeEventListener("resize", updateCanvasSize);
     };
   }, [shouldReduceMotion]);
@@ -206,7 +238,7 @@ export function HeroSection() {
       ref={trackRef}
       aria-label="Architectural transformation showcase"
       className={cn(
-        "relative w-full bg-brand-black pt-[74px]",
+        "relative w-full bg-brand-black",
         shouldReduceMotion ? "h-auto" : "h-[300dvh]"
       )}
     >
@@ -214,8 +246,8 @@ export function HeroSection() {
         className={cn(
           "w-full overflow-hidden bg-brand-black",
           shouldReduceMotion
-            ? "relative h-[78dvh] min-h-[520px]"
-            : "sticky top-[74px] h-[calc(100dvh-74px)] min-h-[520px]"
+            ? "relative h-[82dvh] min-h-[560px]"
+            : "sticky top-0 h-dvh min-h-[560px]"
         )}
       >
         {/* Instant First-Frame Poster Underneath Canvas */}
@@ -231,17 +263,19 @@ export function HeroSection() {
           className="absolute inset-0 h-full w-full object-cover"
         />
 
-        {/* Smooth 60fps Scroll-Scrubbed Canvas */}
-        <canvas
-          ref={canvasRef}
-          aria-hidden="true"
-          className={cn(
-            "absolute inset-0 h-full w-full transition-opacity duration-300",
-            canvasReady ? "opacity-100" : "opacity-0"
-          )}
-        />
+        {/* Smooth 60fps Scroll-Scrubbed Transformation Canvas */}
+        {!shouldReduceMotion && (
+          <canvas
+            ref={canvasRef}
+            aria-hidden="true"
+            className={cn(
+              "absolute inset-0 h-full w-full transition-opacity duration-300",
+              canvasReady ? "opacity-100" : "opacity-0"
+            )}
+          />
+        )}
 
-        {/* Subtle Bottom-Left Vignette Only — Keeps Center & Bottom-Right Watermark Clear */}
+        {/* Classic Bottom-Left Vignette — Keeps Center & Right Photography Crisp */}
         <div
           className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/82 via-black/28 to-transparent"
           aria-hidden="true"
@@ -251,8 +285,8 @@ export function HeroSection() {
           aria-hidden="true"
         />
 
-        {/* Bottom-Left Aligned Text & CTAs */}
-        <div className="relative z-10 mx-auto flex h-full w-full max-w-[1360px] flex-col justify-end px-5 pb-10 sm:px-8 sm:pb-12 lg:px-12 lg:pb-14">
+        {/* Bottom-Left Aligned Text & Classic Pill CTAs */}
+        <div className="relative z-10 mx-auto flex h-full w-full max-w-[1360px] flex-col justify-end px-5 pt-24 pb-10 sm:px-8 sm:pb-12 lg:px-12 lg:pb-14">
           <div className="max-w-xl">
             <div className="relative min-h-[168px] sm:min-h-[195px]">
               {!shouldReduceMotion ? (
@@ -340,25 +374,27 @@ export function HeroSection() {
               )}
             </div>
 
-            {/* Compact Bottom-Left CTAs */}
+            {/* Compact Classic Pill CTAs */}
             <div className="mt-6 flex flex-wrap items-center gap-3.5">
               <Link
                 href="/contact?interest=Asset+Disposition+%2F+Selling"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-orange-btn px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white shadow-lg transition-colors hover:bg-white hover:text-brand-black"
+                data-cursor="open"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-orange-btn px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white shadow-lg transition-colors hover:bg-white hover:text-brand-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <span>Request Seller Valuation</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/properties"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/50 bg-black/55 px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white backdrop-blur-md transition-colors hover:border-brand-orange hover:text-brand-orange"
+                data-cursor="explore"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/50 bg-black/55 px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white backdrop-blur-md transition-colors hover:border-brand-orange hover:text-brand-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
               >
                 <span>Explore Portfolio</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
 
-            {/* Scroll Cue */}
+            {/* Classic Scroll Cue */}
             {!shouldReduceMotion && (
               <motion.div
                 style={{ opacity: scrollHintOpacity }}
@@ -371,7 +407,7 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Slim Framer Motion Orange Scroll Progress Rail */}
+        {/* Slim Orange Scroll Progress Rail */}
         {!shouldReduceMotion && (
           <motion.div
             aria-hidden="true"

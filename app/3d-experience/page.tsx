@@ -1,40 +1,71 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
-import { PageHero } from "@/components/layout/PageHero";
-import { ThreeDExperienceSuite } from "@/components/3d/ThreeDExperienceSuite";
-import { PlaceholderNotice } from "@/components/shared/PlaceholderNotice";
+import { MOCK_PROJECTS } from "@/data/mockData";
+import { buildDemoThreeDExperience } from "@/services/api";
+import { WalkthroughExperience } from "@/components/experience/WalkthroughExperience";
+import { Container, Eyebrow } from "@/components/shared/Primitives";
+import { SplitTextReveal } from "@/components/shared/MotionPrimitives";
+import {
+  RouteTransitionSurface,
+  SuspenseEnterTransition,
+  SuspenseExitTransition,
+} from "@/components/shared/RouteTransition";
 
 export const metadata: Metadata = {
-  title: "3D Spatial Experience",
+  title: "3D Residence Walkthrough & 360° Studio",
   description:
-    "Explore interactive 3D architectural buildings, floor-by-floor availability, apartment interiors, and 360-degree virtual tours.",
+    "Explore interactive architectural walkthroughs, daylight and twilight lighting modes, 360-degree panorama stations, and floor-sliced building inventory across curated Ahmedabad developments.",
 };
 
-export default function ThreeDExperiencePage() {
+function ExperienceLoadingSkeleton() {
   return (
-    <>
-      <PageHero
-        tone="dark"
-        eyebrow="Immersive Spatial Visualization"
-        title="3D Architectural Experience"
-        description="Inspect building massing, select individual floors and units with live availability, tour apartment interiors, and navigate 360-degree panoramas."
-        breadcrumbs={[{ label: "3D Experience" }]}
-      />
-      <section className="bg-canvas py-12 md:py-20">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <PlaceholderNotice
-            className="mb-8"
-            message="When developer-provided GLB/GLTF CAD assets are not yet uploaded, an interactive demonstration architectural massing model connected to live unit availability is displayed."
-          />
-          <Suspense
-            fallback={
-              <div className="h-[520px] animate-pulse rounded-2xl border border-black/10 bg-white" />
-            }
-          >
-            <ThreeDExperienceSuite />
-          </Suspense>
-        </div>
+    <SuspenseExitTransition>
+      <div className="h-[580px] w-full animate-pulse rounded-[4px] border border-white/10 bg-brand-black-soft" />
+    </SuspenseExitTransition>
+  );
+}
+
+export default function ThreeDExperiencePage() {
+  const defaultProject = MOCK_PROJECTS[0];
+  const initialExperience = buildDemoThreeDExperience(defaultProject);
+
+  return (
+    <RouteTransitionSurface>
+      <section className="noir-grain relative overflow-hidden border-b border-white/10 bg-obsidian pb-12 pt-32 text-white md:pb-16 md:pt-40">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 top-10 h-96 w-96 rounded-full bg-brand-orange/14 blur-[140px]"
+        />
+        <Container className="relative z-10">
+          <Eyebrow tone="dark" className="mb-4">
+            Spatial Visualization &amp; Walkthrough Studio
+          </Eyebrow>
+          <SplitTextReveal immediate mode="words">
+            <h1 className="text-display-section max-w-4xl text-white">
+              Architectural Walkthroughs &amp;{" "}
+              <span className="italic text-brand-orange">360° Studies</span>
+            </h1>
+          </SplitTextReveal>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-light sm:text-base">
+            Step inside curated residential volumes across West Ahmedabad. Inspect room proportions,
+            toggle daylight to architectural twilight, explore 360° panorama horizons, or slice towers
+            by floor before booking your private on-site tour.
+          </p>
+        </Container>
       </section>
-    </>
+
+      <section className="bg-obsidian py-12 text-white md:py-16">
+        <Container>
+          <Suspense fallback={<ExperienceLoadingSkeleton />}>
+            <SuspenseEnterTransition>
+              <WalkthroughExperience
+                initialProjects={MOCK_PROJECTS}
+                initialExperience={initialExperience}
+              />
+            </SuspenseEnterTransition>
+          </Suspense>
+        </Container>
+      </section>
+    </RouteTransitionSurface>
   );
 }

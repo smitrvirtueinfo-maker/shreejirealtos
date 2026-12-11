@@ -19,8 +19,8 @@ export function BrandLogo({
     return (
       <span
         className={cn(
-          "inline-flex items-center justify-center overflow-hidden rounded-lg",
-          onDarkSurface && "bg-white p-1.5 shadow-sm",
+          "inline-flex items-center justify-center overflow-hidden rounded-[2px]",
+          onDarkSurface && "bg-canvas p-1.5 ring-1 ring-white/15",
           className
         )}
       >
@@ -40,7 +40,7 @@ export function BrandLogo({
     <span
       className={cn(
         "inline-flex items-center justify-center",
-        onDarkSurface && "rounded-xl bg-white px-4 py-2 shadow-sm",
+        onDarkSurface && "rounded-[2px] bg-canvas px-3.5 py-1.5 ring-1 ring-white/15",
         className
       )}
     >
@@ -49,7 +49,7 @@ export function BrandLogo({
         alt="Shreeji Realtors"
         width={360}
         height={112}
-        className="h-9 w-auto object-contain sm:h-10"
+        className="h-8 w-auto object-contain sm:h-9"
         priority
       />
     </span>

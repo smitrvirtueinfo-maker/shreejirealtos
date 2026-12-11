@@ -6,35 +6,92 @@ import Image from "next/image";
 import { Heart, MapPin, Maximize2, BedDouble, ArrowUpRight } from "lucide-react";
 import type { Property } from "@/types/real-estate";
 import { useFavorites } from "@/components/shared/FavoritesContext";
+import { TiltCard } from "@/components/shared/MotionPrimitives";
+import { DistortionImage } from "@/components/shared/DistortionImage";
+import { SharedElementTransition } from "@/components/shared/RouteTransition";
 import { cn } from "@/lib/utils";
 
-export function PropertyCard({ property }: { property: Property }) {
+export function PropertyCard({
+  property,
+  enableTilt = false,
+  enableDistortion = false,
+  variant = "standard",
+  indexLabel,
+  enableViewTransition = true,
+  className,
+}: {
+  property: Property;
+  enableTilt?: boolean;
+  enableDistortion?: boolean;
+  variant?: "standard" | "editorial-hero";
+  indexLabel?: string;
+  enableViewTransition?: boolean;
+  className?: string;
+}) {
   const { isFavorite, toggleFavorite } = useFavorites();
   const favored = isFavorite(property.id);
+  const isHero = variant === "editorial-hero";
+
+  const imageSizes = isHero
+    ? "(max-width: 1024px) 100vw, 58vw"
+    : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw";
+
+  const mediaFrame = enableDistortion ? (
+    <DistortionImage
+      src={property.heroImage}
+      alt={`${property.title} in ${property.locality}, Ahmedabad`}
+      fill
+      unoptimized={property.heroImage.startsWith("http")}
+      sizes={imageSizes}
+      className="h-full w-full"
+    />
+  ) : (
+    <Image
+      src={property.heroImage}
+      alt={`${property.title} in ${property.locality}, Ahmedabad`}
+      fill
+      unoptimized={property.heroImage.startsWith("http")}
+      sizes={imageSizes}
+      className="object-cover"
+    />
+  );
 
   return (
-    <article
-      data-stagger-item
-      className="editorial-card group flex flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-brand-orange/65 hover:shadow-[0_22px_48px_-18px_rgba(0,0,0,0.22)]"
+    <TiltCard
+      enabled={enableTilt}
+      staggerItem
+      data-cursor="explore"
+      className={cn(
+        "editorial-card hover-lift group flex overflow-hidden rounded-[4px]",
+        isHero ? "flex-col lg:grid lg:grid-cols-12" : "flex-col",
+        className
+      )}
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-canvas-alt">
-        <Image
-          src={property.heroImage}
-          alt={`${property.title} in ${property.locality}, Ahmedabad`}
-          fill
-          unoptimized={property.heroImage.startsWith("http")}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+      <div
+        className={cn(
+          "hover-zoom hover-sheen relative w-full overflow-hidden bg-brand-black-soft",
+          isHero
+            ? "aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:min-h-[430px]"
+            : "aspect-[4/3]"
+        )}
+      >
+        {enableViewTransition ? (
+          <SharedElementTransition name={`property-hero-${property.slug}`}>
+            <div className="relative h-full w-full">{mediaFrame}</div>
+          </SharedElementTransition>
+        ) : (
+          mediaFrame
+        )}
 
-        <div className="absolute left-3.5 top-3.5 flex flex-wrap gap-2">
+        <div className="hover-zoom-overlay pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/15 to-transparent opacity-90 group-hover:opacity-100" />
+
+        <div className="absolute left-4 top-4 z-20 flex flex-wrap items-center gap-2">
           {property.featured && (
-            <span className="rounded-full bg-brand-orange-btn px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white shadow-xs">
+            <span className="rounded-full bg-brand-orange-btn px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white">
               Featured
             </span>
           )}
-          <span className="rounded-full bg-black/80 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-md">
+          <span className="rounded-full border border-white/20 bg-obsidian/75 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-white backdrop-blur-md">
             {property.category}
           </span>
         </div>
@@ -49,64 +106,97 @@ export function PropertyCard({ property }: { property: Property }) {
               : `Save ${property.title} to favorites`
           }
           className={cn(
-            "absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-colors",
+            "icon-hover absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md",
             favored
               ? "border-brand-orange bg-brand-orange-btn text-white"
-              : "border-white/40 bg-black/65 text-white hover:border-brand-orange hover:text-brand-orange"
+              : "icon-hover-tint-dark border-white/35 bg-obsidian/65 text-white"
           )}
         >
           <Heart className={cn("h-4 w-4", favored && "fill-current")} aria-hidden="true" />
         </button>
 
-        <div className="absolute bottom-3 left-3.5 right-3.5">
-          <span className="inline-block rounded-full bg-white/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-brand-black backdrop-blur-xs">
+        <div className="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between gap-2">
+          <span className="inline-block rounded-full bg-canvas/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-black backdrop-blur-xs">
             {property.availability}
           </span>
+          {indexLabel && (
+            <span className="tabular-nums font-editorial text-2xl font-medium text-white/80">
+              {indexLabel}
+            </span>
+          )}
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-6">
-        <div className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-slate">
-          <MapPin className="h-3.5 w-3.5 shrink-0 text-brand-orange" aria-hidden="true" />
-          <span>{property.locality}, Ahmedabad</span>
-        </div>
-
-        <h3 className="mt-2.5 font-editorial text-2xl font-medium tracking-tight text-brand-black transition-colors group-hover:text-brand-orange-ink">
-          <Link href={`/properties/${property.slug}`}>{property.title}</Link>
-        </h3>
-
-        <p className="mt-1.5 text-sm font-semibold text-brand-orange-ink">
-          {property.priceDisplay}
-        </p>
-
-        <div className="mt-4 grid grid-cols-2 gap-3 border-y border-black/10 py-3.5 text-xs text-slate">
-          <div className="flex items-center gap-2">
-            <BedDouble className="h-4 w-4 text-brand-orange" aria-hidden="true" />
-            <span className="font-medium text-brand-black">{property.bhk}</span>
+      <div
+        className={cn(
+          "relative z-20 flex flex-1 flex-col justify-between p-6 sm:p-7",
+          isHero && "lg:col-span-5 lg:p-9"
+        )}
+      >
+        <div>
+          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-brand-orange-ink" aria-hidden="true" />
+            <span>{property.locality}, Ahmedabad</span>
           </div>
-          <div className="flex items-center gap-2">
-            <Maximize2 className="h-4 w-4 text-brand-orange" aria-hidden="true" />
-            <span className="font-medium text-brand-black">{property.areaDisplay}</span>
-          </div>
-        </div>
 
-        <div className="mt-5 flex items-center justify-between pt-1">
-          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-slate">
-            {property.purpose === "sale"
-              ? "Acquisition"
-              : property.purpose === "rent"
-              ? "Executive Lease"
-              : "Commercial"}
-          </span>
-          <Link
-            href={`/properties/${property.slug}`}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-black transition-colors hover:text-brand-orange-ink"
+          <h3
+            className={cn(
+              "hover-title mt-3 font-editorial font-medium tracking-tight text-brand-black",
+              isHero ? "text-3xl leading-[1.08] sm:text-4xl" : "text-2xl leading-snug"
+            )}
           >
-            <span>View Residence</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-brand-orange" aria-hidden="true" />
-          </Link>
+            <Link
+              href={`/properties/${property.slug}`}
+              transitionTypes={["nav-forward"]}
+            >
+              {property.title}
+            </Link>
+          </h3>
+
+          <p className="mt-2 tabular-nums text-sm font-semibold text-brand-orange-ink">
+            {property.priceDisplay}
+          </p>
+
+          {isHero && property.summary && (
+            <p className="mt-4 text-sm leading-relaxed text-slate">
+              {property.summary}
+            </p>
+          )}
+        </div>
+
+        <div className="mt-6">
+          <div className="grid grid-cols-2 gap-3 border-y border-black/12 py-3.5 text-xs text-slate">
+            <div className="flex items-center gap-2">
+              <BedDouble className="h-4 w-4 text-brand-orange-ink" aria-hidden="true" />
+              <span className="font-medium text-brand-black">{property.bhk}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Maximize2 className="h-4 w-4 text-brand-orange-ink" aria-hidden="true" />
+              <span className="tabular-nums font-medium text-brand-black">
+                {property.areaDisplay}
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-5 flex items-center justify-between">
+            <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-slate">
+              {property.purpose === "sale"
+                ? "Acquisition"
+                : property.purpose === "rent"
+                ? "Executive Lease"
+                : "Commercial"}
+            </span>
+            <Link
+              href={`/properties/${property.slug}`}
+              transitionTypes={["nav-forward"]}
+              className="link-arrow inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-black transition-colors hover:text-brand-orange-ink focus-visible:text-brand-orange-ink"
+            >
+              <span className="link-underline">View Dossier</span>
+              <ArrowUpRight className="arrow-tr h-3.5 w-3.5 text-brand-orange-ink" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
-    </article>
+    </TiltCard>
   );
 }

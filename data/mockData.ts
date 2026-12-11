@@ -15,42 +15,42 @@ export const AHMEDABAD_LOCALITIES: Locality[] = [
     name: "Sindhu Bhavan Road (SBR)",
     corridor: "West Ahmedabad",
     profile: "Premier luxury residential & high-street retail boulevard.",
-    image: "/images/hero-architecture.jpg",
+    image: "/images/corridors/sindhu-bhavan-road.jpg",
   },
   {
     id: "loc-ambli",
     name: "Ambli–Bopal Road",
     corridor: "West Ahmedabad",
     profile: "Low-density bespoke villas, golf-side estates, and sky penthouses.",
-    image: "/images/ahmedabad-courtyard.jpg",
+    image: "/images/corridors/ambli-bopal.webp",
   },
   {
     id: "loc-prahlad",
     name: "Prahlad Nagar",
     corridor: "SG Highway Belt",
     profile: "Established corporate headquarters and executive residences.",
-    image: "/images/commercial-tower.jpg",
+    image: "/images/corridors/prahlad-nagar.jpg",
   },
   {
     id: "loc-thaltej",
     name: "Thaltej & Shilaj",
     corridor: "North-West Corridor",
     profile: "Architectural residences balancing greenery with urban connectivity.",
-    image: "/images/residential-sanctuary.jpg",
+    image: "/images/corridors/thaltej-shilaj.jpg",
   },
   {
     id: "loc-science-city",
     name: "Science City",
     corridor: "SG Highway West",
     profile: "Expansive gated communities and contemporary family sanctuaries.",
-    image: "/images/hero-architecture.jpg",
+    image: "/images/corridors/science-city.jpg",
   },
   {
     id: "loc-gift",
     name: "SG Highway & GIFT Corridor",
     corridor: "Institutional & IT Belt",
     profile: "Grade-A commercial towers and institutional investment hubs.",
-    image: "/images/commercial-tower.jpg",
+    image: "/images/corridors/sg-highway-gift.jpg",
   },
 ];
 
@@ -417,7 +417,7 @@ export const MOCK_PROJECTS: Project[] = [
     ],
     tagline: "Low-density architectural living framed by water courts and travertine.",
     description:
-      "An illustrative flagship residential development concept for Phase 1. Showcases how Shreeji Realtors presents landmark Ahmedabad projects with spatial storytelling, floor-plan previews, and 3D experience integration.",
+      "An illustrative flagship residential development concept for Phase 1. Showcases how Shreeji Realtors presents landmark Ahmedabad projects with spatial storytelling and floor-plan previews.",
     amenities: [
       "Infinity Reflecting Pool",
       "Private Concierge & Valet",
@@ -445,7 +445,6 @@ export const MOCK_PROJECTS: Project[] = [
     builderName: "Partner Developer (Pending Phase 2 Verification)",
     availabilityNote:
       "Availability matrix and live unit inventory will connect to the Laravel backend in Phase 2.",
-    has3DExperience: true,
   },
   {
     id: "proj-demo-02",
@@ -484,7 +483,6 @@ export const MOCK_PROJECTS: Project[] = [
     builderName: "Commercial Partner (Pending Phase 2 Verification)",
     availabilityNote:
       "Lease and acquisition schedules will populate from Phase 2 CRM.",
-    has3DExperience: true,
   },
   {
     id: "proj-demo-03",
@@ -521,7 +519,6 @@ export const MOCK_PROJECTS: Project[] = [
     ],
     builderName: "Partner Developer (Pending Phase 2 Verification)",
     availabilityNote: "Pending Phase 2 live inventory integration.",
-    has3DExperience: false,
   },
 ];
 

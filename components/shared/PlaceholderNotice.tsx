@@ -21,21 +21,24 @@ export function PlaceholderNotice({
     <div
       role="note"
       className={cn(
-        "flex items-start gap-3 rounded-xl border px-4 py-3 text-xs leading-relaxed",
+        "flex items-start gap-3 rounded-[4px] border border-l-2 px-4 py-3 text-xs leading-relaxed",
         isDark
-          ? "border-brand-orange/35 bg-brand-black-soft text-white/85"
-          : "border-black/10 bg-canvas text-slate",
+          ? "border-white/12 border-l-brand-orange bg-surface-charcoal/85 text-white/85"
+          : "border-hairline-light border-l-brand-orange-ink bg-white/80 text-slate",
         className
       )}
     >
       <Info
-        className={cn("mt-0.5 h-4 w-4 shrink-0", isDark ? "text-brand-orange" : "text-brand-orange-ink")}
+        className={cn(
+          "mt-0.5 h-4 w-4 shrink-0",
+          isDark ? "text-brand-orange" : "text-brand-orange-ink"
+        )}
         aria-hidden="true"
       />
       <div>
         <span
           className={cn(
-            "font-semibold uppercase tracking-wider",
+            "font-semibold uppercase tracking-[0.16em]",
             isDark ? "text-brand-orange" : "text-brand-black"
           )}
         >
